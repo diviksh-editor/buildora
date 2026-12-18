@@ -577,6 +577,29 @@ html.js body.ready .hero .art .chip.c2{animation:chipIn 1s 1.2s cubic-bezier(.2,
   .proc-sticky{padding:26px 22px 22px;}
   .contact{box-shadow:none;}
 }
+
+/* phone: nothing may push the page wider than the screen */
+html,body{overflow-x:hidden;max-width:100%;}
+.hero,.kinetic,.ticker,.statement,.bfgrid,.capband{overflow:hidden;}
+.hero .ghost{max-width:100%;}
+@media(max-width:430px){
+  :root{--pad:20px;}
+  .statement{margin:0 var(--pad);padding:40px 22px 38px;}
+  .intro-mark{height:78px;}
+  .intro-word{font-size:32px;letter-spacing:.10em;}
+  .intro-sub{font-size:8px;letter-spacing:.22em;text-align:center;padding:0 24px;}
+  .intro-line{width:170px;}
+  .intro-count{right:18px;bottom:18px;font-size:9px;}
+  .stat{padding:24px var(--pad);}
+  .services,.work,.builtfor,.compare,.faq{padding-left:var(--pad);padding-right:var(--pad);}
+  .contact{margin:0 var(--pad);padding:26px 20px;}
+  .contact .rows dd{font-size:12.5px;word-break:break-word;}
+  .hero h1{font-size:38px;}
+  .kinetic .row span{font-size:76px;}
+  .bfgrid{grid-template-columns:1fr;}
+  .bf{border-right:none;}
+  .card .shot .win,.tile .stage .win{width:230px;}
+}
 /* ============ v4 content sections: statement, comparison, who-it-is-for, questions ============ */
 
 /* statement band: white, giant type */
