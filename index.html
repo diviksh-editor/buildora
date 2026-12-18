@@ -755,6 +755,12 @@ html.js .gal .tile:nth-child(3) .stage{transition-delay:.28s;}
 html.js .gal .tile:nth-child(4) .stage{transition-delay:.40s;}
 html.js .gal .tile:nth-child(5) .stage{transition-delay:.52s;}
 [data-split] .w{padding-bottom:.14em;margin-bottom:-.14em;}
+/* five tiles: three across, then two wider ones, so the last row is full */
+@media(min-width:821px){
+  .gal{grid-template-columns:repeat(6,1fr);}
+  .gal .tile{grid-column:span 2;}
+  .gal .tile:nth-child(4),.gal .tile:nth-child(5){grid-column:span 3;}
+}
 </style>
 </head>
 <body>
