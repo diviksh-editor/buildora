@@ -600,6 +600,17 @@ html,body{overflow-x:hidden;max-width:100%;}
   .bf{border-right:none;}
   .card .shot .win,.tile .stage .win{width:230px;}
 }
+
+/* phone: one copy of each process step, and contact rows that stack */
+@media(max-width:980px){
+  .proc-sticky{display:none;}
+  .pstep .snum{display:block;}
+}
+@media(max-width:430px){
+  .contact .rows div{grid-template-columns:1fr;gap:4px;padding:14px 0;}
+  .contact .rows dt{font-size:9px;}
+  .contact .rows dd{font-size:12.5px;}
+}
 /* ============ v4 content sections: statement, comparison, who-it-is-for, questions ============ */
 
 /* statement band: white, giant type */
