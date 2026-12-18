@@ -738,6 +738,23 @@ html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:
 /* lean page: the work section now runs straight into contact */
 .work{padding-bottom:110px;}
 @media(max-width:820px){.work{padding-bottom:72px;}}
+
+/* headline: words rise out of their own mask, once */
+[data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;}
+[data-split] .wi{display:inline-block;transform:translate3d(0,112%,0);transition:transform .95s cubic-bezier(.19,1,.22,1);will-change:transform;}
+[data-split].in .wi{transform:translate3d(0,0,0);}
+html:not(.js) [data-split] .wi{transform:none;transition:none;}
+@media (prefers-reduced-motion: reduce){[data-split] .wi{transform:none;transition:none;}}
+
+/* tiles arrive one after another */
+html.js .gal .tile .stage{opacity:0;transform:translate3d(0,26px,0) scale(.985);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1.05s cubic-bezier(.2,.85,.2,1);}
+html.js .gal .tile.in .stage{opacity:1;transform:none;}
+html.js .gal .tile:nth-child(1) .stage{transition-delay:.04s;}
+html.js .gal .tile:nth-child(2) .stage{transition-delay:.16s;}
+html.js .gal .tile:nth-child(3) .stage{transition-delay:.28s;}
+html.js .gal .tile:nth-child(4) .stage{transition-delay:.40s;}
+html.js .gal .tile:nth-child(5) .stage{transition-delay:.52s;}
+[data-split] .w{padding-bottom:.14em;margin-bottom:-.14em;}
 </style>
 </head>
 <body>
@@ -785,9 +802,8 @@ html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:
   <svg class="ghost" viewBox="0 0 576 490" aria-hidden="true"><path fill-rule="evenodd" fill="rgba(255,255,255,0.04)" d="M0 490V245A288 245 0 0 1 576 245V490H0Z M150 490V245A138 138 0 0 1 426 245V490H150Z"/></svg>
   <div class="grid">
     <div class="hero-copy">
-      <div class="eyebrow rise"><span class="bar"></span>Websites &amp; apps for local businesses</div>
-      <h1><span class="mask"><span class="l">Your business</span></span><span class="mask"><span class="l">deserves <span class="out">better</span></span></span><span class="mask"><span class="l">than a phone number.</span></span></h1>
-      <p class="lede rise">I'm Diviksh. I design and code websites for local businesses, from Ujjain.</p>
+      <h1 data-split>Your business deserves <span class="out">better</span> than a phone number.</h1>
+      <p class="lede rise">Websites for local businesses, made in Ujjain.</p>
       <div class="cta rise"><a class="pill" href="#work"><span class="dot"></span><span>See what I build</span></a><span class="ghost-pill">WhatsApp +91 75830 83647</span></div>
     </div>
     <div class="art">
@@ -817,7 +833,7 @@ html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:
   <div class="head">
     <div>
       <div class="section-label reveal">Work <span class="rule"></span></div>
-      <h2 class="reveal maskup small" style="margin-top:18px;">Built, not <span class="out">mocked up.</span></h2>
+      <h2 class="reveal small" data-split style="margin-top:18px;">Built, not <span class="out">mocked up.</span></h2>
     </div>
   </div>
   <div class="gal">
@@ -848,7 +864,7 @@ html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:
   <svg class="arch" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 200V110a80 80 0 0 1 160 0v90" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M58 200v-90a42 42 0 0 1 84 0v90" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/></svg>
   <div class="dotg"></div>
   <div class="contact-copy">
-    <h2 class="reveal maskup">Have a business<br>that needs a site?</h2>
+    <h2 class="reveal" data-split>Have a business<br>that needs a site?</h2>
   </div>
   <dl class="rows reveal">
     <div><dt>WhatsApp</dt><dd><a href="https://wa.me/917583083647">+91 75830 83647</a></dd></div>
@@ -1092,6 +1108,47 @@ html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:
 
   onScroll();
   window.addEventListener('load',onScroll);
+
+  /* ---------- headline word reveal ---------- */
+  (function(){
+    var targets=[].slice.call(doc.querySelectorAll('[data-split]'));
+    if(!targets.length) return;
+    targets.forEach(function(el){
+      var words=[];
+      (function walk(node){
+        [].slice.call(node.childNodes).forEach(function(n){
+          if(n.nodeType===3){
+            var parts=n.nodeValue.split(/(\s+)/), frag=doc.createDocumentFragment();
+            parts.forEach(function(p){
+              if(!p) return;
+              if(/^\s+$/.test(p)){ frag.appendChild(doc.createTextNode(p)); return; }
+              var w=doc.createElement('span'); w.className='w';
+              var i=doc.createElement('span'); i.className='wi'; i.textContent=p;
+              w.appendChild(i); frag.appendChild(w); words.push(i);
+            });
+            node.replaceChild(frag,n);
+          } else if(n.nodeType===1 && n.tagName!=='BR'){
+            walk(n);
+          }
+        });
+      })(el);
+      words.forEach(function(i,idx){ i.style.transitionDelay=(idx*55)+'ms'; });
+    });
+    function start(){
+      if(!('IntersectionObserver' in window)||reduce){
+        targets.forEach(function(t){ t.classList.add('in'); });
+        return;
+      }
+      var io=new IntersectionObserver(function(en){
+        en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      },{threshold:0.2,rootMargin:'0px 0px -6% 0px'});
+      targets.forEach(function(t){ io.observe(t); });
+    }
+    if(document.body.classList.contains('ready')||!document.getElementById('intro')){ start(); }
+    else{
+      var t=setInterval(function(){ if(document.body.classList.contains('ready')){ clearInterval(t); start(); } },120);
+    }
+  })();
 })();
 </script>
 </body>
