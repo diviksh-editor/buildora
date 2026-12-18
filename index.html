@@ -551,6 +551,89 @@ h1,h2{letter-spacing:-.042em;}
   .proc-sticky{padding:26px 22px 22px;}
   .contact{box-shadow:none;}
 }
+/* ============ v4 content sections: statement, comparison, who-it-is-for, questions ============ */
+
+/* statement band: white, giant type */
+.statement{background:#fff;color:#0B0C0E;padding:118px var(--pad) 106px;border-top:1px solid #E6E4DE;}
+.statement-in{max-width:1180px;}
+.statement-big{font-size:clamp(26px,3.5vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.035em;}
+.statement-big .out{-webkit-text-stroke:1.3px rgba(11,12,14,.42);}
+.statement .three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:58px;border-top:1px solid #0B0C0E;}
+.statement .three div{display:flex;flex-direction:column;gap:10px;padding:22px 26px 0 0;border-right:1px solid #E6E4DE;}
+.statement .three div:last-child{border-right:none;}
+.statement .three b{font-size:11px;letter-spacing:.24em;color:#8E939A;font-weight:700;}
+.statement .three span{font-size:17px;font-weight:600;}
+
+/* comparison */
+.compare{padding:110px var(--pad) 96px;border-top:1px solid var(--line-soft);}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.pane{border-radius:22px;padding:26px 28px 30px;display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.85,.2,1),box-shadow .6s;}
+.pane-dark{background:var(--surface);border:1px solid var(--line);}
+.pane-dark:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.5);}
+.pane-light{background:#fff;border:1px solid #fff;color:#0B0C0E;box-shadow:0 30px 70px rgba(0,0,0,.4);}
+.pane-light:hover{transform:translateY(-6px);}
+.tagrow{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;}
+.pane-dark .tagrow{color:#7C828C;}
+.pane-light .tagrow{color:#7B8087;}
+.tagrow .tag{font-weight:700;}
+.tagrow em{font-style:normal;}
+.pane p{margin-top:24px;font-size:15px;line-height:1.62;}
+.pane-dark p{color:var(--muted);}
+.pane-light p{color:#4E535A;}
+.contactcard{margin-top:22px;height:230px;border-radius:16px;border:1px solid #262A31;background:#0F1114;display:flex;align-items:center;gap:16px;padding:22px;position:relative;overflow:hidden;}
+.contactcard .av{width:46px;height:46px;border-radius:50%;border:1px solid #33373F;display:flex;align-items:center;justify-content:center;font-weight:700;color:#C7CBD2;font-size:16px;}
+.contactcard .cl{display:flex;flex-direction:column;gap:8px;}
+.contactcard .cl i{display:block;height:7px;border-radius:2px;background:#2A2F36;}
+.contactcard .callpill{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#0B0C0E;background:#F4F5F7;padding:8px 14px;border-radius:999px;}
+.minisite{margin-top:22px;height:230px;border-radius:16px;border:1px solid #DCDAD4;background:#F4F3EF;overflow:hidden;}
+.minisite .mbar{height:24px;border-bottom:1px solid #E4E2DC;display:flex;align-items:center;gap:5px;padding:0 10px;}
+.minisite .mbar i{width:5px;height:5px;border-radius:50%;background:#C9C7C1;}
+.minisite .mbody{padding:16px;}
+.minisite .mrow{display:flex;justify-content:space-between;align-items:center;}
+.minisite .mlg{width:38px;height:5px;background:#0B0C0E;border-radius:2px;}
+.minisite .mcta{width:52px;height:14px;border-radius:999px;background:#0B0C0E;}
+.minisite .mh1{height:13px;width:74%;background:#33373F;border-radius:3px;margin-top:18px;}
+.minisite .mh2{height:6px;width:52%;background:#C9C7C1;border-radius:2px;margin-top:9px;}
+.minisite .mgrid{display:flex;gap:8px;margin-top:16px;}
+.minisite .mgrid span{flex:1;height:52px;background:#fff;border:1px solid #E4E2DC;border-radius:6px;}
+.minisite .mfoot{display:flex;gap:8px;margin-top:14px;}
+.minisite .mfoot span{width:64px;height:14px;border-radius:999px;background:#E4E2DC;}
+
+/* who it is for */
+.builtfor{background:#fff;color:#0B0C0E;padding:112px var(--pad) 104px;border-top:1px solid #E6E4DE;}
+.builtfor .head p{color:#4E535A;}
+.bfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#E6E4DE;border:1px solid #E6E4DE;border-radius:20px;overflow:hidden;}
+.bf{background:#fff;padding:34px 30px 38px;transition:background .45s;}
+.bf:hover{background:#F6F5F1;}
+.bf .k{font-size:11px;font-weight:700;letter-spacing:.22em;color:#8E939A;}
+.bf h3{margin-top:14px;font-size:22px;letter-spacing:-.02em;}
+.bf p{margin-top:10px;font-size:14.5px;line-height:1.6;color:#4E535A;}
+
+/* questions */
+.faq{padding:110px var(--pad) 100px;border-top:1px solid var(--line-soft);}
+.qs{border-top:1px solid var(--line);max-width:1080px;}
+.q{border-bottom:1px solid var(--line-soft);}
+.q summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 4px;font-size:18px;font-weight:600;cursor:pointer;list-style:none;transition:color .3s;}
+.q summary:hover{color:#fff;}
+.q summary::-webkit-details-marker{display:none;}
+.q summary i{position:relative;width:14px;height:14px;flex:none;}
+.q summary i::before,.q summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:#F4F5F7;transition:transform .4s;}
+.q summary i::after{transform:rotate(90deg);}
+.q[open] summary i::after{transform:rotate(0);}
+.q p{padding:0 4px 26px;font-size:15.5px;line-height:1.7;color:var(--muted);max-width:760px;}
+
+@media(max-width:1000px){
+  .pair{grid-template-columns:1fr;}
+  .bfgrid{grid-template-columns:1fr 1fr;}
+  .statement{padding:84px var(--pad) 76px;}
+  .statement .three{grid-template-columns:1fr;border-top:none;}
+  .statement .three div{border-right:none;border-top:1px solid #E6E4DE;padding:18px 0 0;}
+}
+@media(max-width:620px){
+  .bfgrid{grid-template-columns:1fr;}
+  .pane{padding:22px 20px 26px;}
+  .q summary{font-size:16px;padding:20px 2px;}
+}
 </style>
 </head>
 <body>
@@ -571,7 +654,7 @@ h1,h2{letter-spacing:-.042em;}
 
 <div class="wrap">
 <div class="rail-l"><b>BUILDORA</b><span>Websites &amp; apps · Ujjain</span></div>
-<div class="rail-r"><div class="scene"><b id="sceneNum">01</b> / 08</div><div class="bar"><i id="railBar"></i></div></div>
+<div class="rail-r"><div class="scene"><b id="sceneNum">01</b> / 12</div><div class="bar"><i id="railBar"></i></div></div>
 <button class="totop" id="totop" aria-label="Back to top"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
@@ -649,7 +732,18 @@ h1,h2{letter-spacing:-.042em;}
   <div class="stat reveal"><b data-count="4">0</b><span>Steps, start to live</span></div>
   <div class="stat reveal"><b data-count="0">0</b><span>Templates used</span></div>
 </section>
-<section class="who" id="who" data-scene="03">
+<section class="statement" data-scene="03" aria-label="What a local business needs">
+  <div class="statement-in reveal">
+    <p class="statement-big">A local business does not need a <span class="out">bigger</span> website. It needs one that answers the three questions people actually ask.</p>
+    <div class="three">
+      <div><b>01</b><span>What do you do?</span></div>
+      <div><b>02</b><span>What does it cost?</span></div>
+      <div><b>03</b><span>How do I reach you?</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who" data-scene="04">
   <svg class="figure" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,.09)"/><circle cx="100" cy="100" r="64" fill="none" stroke="rgba(255,255,255,.06)"/><path d="M56 148V104a44 44 0 0 1 88 0v44z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M76 148v-42a24 24 0 0 1 48 0v42" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/></svg>
   <div class="section-label reveal"><span class="num">01</span> Who I am <span class="rule"></span></div>
   <h2 class="reveal maskup">One person. Design, code,<br>and the fixes after.</h2>
@@ -669,7 +763,7 @@ h1,h2{letter-spacing:-.042em;}
   </div>
 </section>
 
-<section class="services" id="build" data-scene="04">
+<section class="services" id="build" data-scene="05">
   <div class="head">
     <div>
       <div class="section-label reveal"><span class="num">02</span> What I build <span class="rule"></span></div>
@@ -731,7 +825,59 @@ h1,h2{letter-spacing:-.042em;}
   </div>
 </section>
 
-<section class="process" id="how" data-scene="05">
+<section class="compare" data-scene="06" aria-label="A phone number against a site">
+  <div class="head">
+    <div>
+      <div class="section-label reveal"><span class="num">03</span> The difference <span class="rule"></span></div>
+      <h2 class="reveal maskup" style="margin-top:20px;">A number saved,<br>or a place to look.</h2>
+    </div>
+    <p class="reveal">People check before they call. Only one of these gives them something to check.</p>
+  </div>
+  <div class="pair">
+    <article class="pane pane-dark reveal">
+      <div class="tagrow"><span class="tag">Just a number</span><em>Saved once</em></div>
+      <div class="contactcard">
+        <div class="av">D</div>
+        <div class="cl"><i style="width:96px"></i><i style="width:64px"></i></div>
+        <div class="callpill">Call</div>
+      </div>
+      <p>Something saved in someone's phone. Nothing to look at, nothing to forward, nothing that answers a question at nine at night.</p>
+    </article>
+    <article class="pane pane-light reveal">
+      <div class="tagrow"><span class="tag">A Buildora site</span><em>Every time</em></div>
+      <div class="minisite">
+        <div class="mbar"><i></i><i></i><i></i></div>
+        <div class="mbody">
+          <div class="mrow"><span class="mlg"></span><span class="mcta"></span></div>
+          <div class="mh1"></div><div class="mh2"></div>
+          <div class="mgrid"><span></span><span></span><span></span></div>
+          <div class="mfoot"><span></span><span></span></div>
+        </div>
+      </div>
+      <p>Menu, prices, timings, photos, a WhatsApp button. The same three answers, before anyone picks up the phone.</p>
+    </article>
+  </div>
+</section>
+
+<section class="builtfor" data-scene="07" aria-label="Who it is for">
+  <div class="head">
+    <div>
+      <div class="section-label reveal"><span class="num">04</span> Who it is for <span class="rule"></span></div>
+      <h2 class="reveal maskup" style="margin-top:20px;">Built around<br>how you already work.</h2>
+    </div>
+    <p class="reveal">No template with your logo dropped in. Each one starts from what the business actually has to show people.</p>
+  </div>
+  <div class="bfgrid">
+    <article class="bf reveal"><span class="k">01</span><h3>Cafés</h3><p>Menu with prices, photos of the room, timings, and a table or order button.</p></article>
+    <article class="bf reveal"><span class="k">02</span><h3>Salons</h3><p>Service list with prices, a booking button, and the work you are proud of.</p></article>
+    <article class="bf reveal"><span class="k">03</span><h3>Clinics</h3><p>Timings, appointment requests, the doctor's details, and directions that open in maps.</p></article>
+    <article class="bf reveal"><span class="k">04</span><h3>Coaching centres</h3><p>Batches, subjects, results, and an admission enquiry that lands in your WhatsApp.</p></article>
+    <article class="bf reveal"><span class="k">05</span><h3>Shops</h3><p>A catalogue with prices, what is in stock, and orders that come straight to you.</p></article>
+    <article class="bf reveal"><span class="k">06</span><h3>Service businesses</h3><p>What you do, the area you cover, and an enquiry form that does not lose the lead.</p></article>
+  </div>
+</section>
+
+<section class="process" id="how" data-scene="08">
   <div class="head">
     <div>
       <div class="section-label reveal"><span class="num">03</span> How it works <span class="rule"></span></div>
@@ -763,7 +909,7 @@ h1,h2{letter-spacing:-.042em;}
   </div>
 </section>
 
-<section class="work" id="work" data-scene="06">
+<section class="work" id="work" data-scene="09">
   <div class="head">
     <div>
       <div class="section-label reveal"><span class="num">04</span> Work <span class="rule"></span></div>
@@ -793,13 +939,32 @@ h1,h2{letter-spacing:-.042em;}
   </div>
 </section>
 
-<section class="kinetic" data-scene="07" aria-label="What this is">
+<section class="faq" data-scene="10" aria-label="Questions">
+  <div class="head">
+    <div>
+      <div class="section-label reveal"><span class="num">06</span> Questions <span class="rule"></span></div>
+      <h2 class="reveal maskup" style="margin-top:20px;">Asked before<br>anything starts.</h2>
+    </div>
+    <p class="reveal">Straight answers. If something is still unclear, message me and I will say it plainly.</p>
+  </div>
+  <div class="qs">
+    <details class="q reveal"><summary>How long does a site take?<i></i></summary><p>A one-page site is quick once I have your content. An app takes longer. You get the dates before anything starts, and you see the design before it is built.</p></details>
+    <details class="q reveal"><summary>Do I own the domain and the code?<i></i></summary><p>Yes. The domain is bought in your name and the code is yours. If you ever want to move it somewhere else, you can.</p></details>
+    <details class="q reveal"><summary>Do I have to update it myself?<i></i></summary><p>No. You message me the change and I do it. If you would rather edit it yourself, I can set that up instead.</p></details>
+    <details class="q reveal"><summary>What do you need from me?<i></i></summary><p>Your business details, your prices or menu, a few photos, and what you want people to do when they land. That is enough to start.</p></details>
+    <details class="q reveal"><summary>Do you only work in Ujjain?<i></i></summary><p>No. Everything is done over call and message, so the city does not matter. I am based in Ujjain.</p></details>
+    <details class="q reveal"><summary>What if I do not like the design?<i></i></summary><p>You see it before anything is built and you say what to change. Nothing goes live until you are happy with it.</p></details>
+    <details class="q reveal"><summary>Do you use templates?<i></i></summary><p>No. Every site is designed and coded for that one business. Zero templates used.</p></details>
+  </div>
+</section>
+
+<section class="kinetic" data-scene="11" aria-label="What this is">
   <div class="row" id="kin1"><span>Websites</span><span class="o">Apps</span><span>Design</span><span class="o">Code</span><span>Hosting</span><span class="o">Updates</span></div>
   <div class="row" id="kin2"><span class="o">Ujjain</span><span>Local businesses</span><span class="o">One person</span><span>No templates</span></div>
   <div class="cap"><span>Built in Ujjain, for local businesses</span><span>Design · Code · Hosting · Updates</span></div>
 </section>
 
-<section class="contact" id="contact" data-scene="08">
+<section class="contact" id="contact" data-scene="12">
   <svg class="arch" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 200V110a80 80 0 0 1 160 0v90" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M58 200v-90a42 42 0 0 1 84 0v90" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/></svg>
   <div class="dotg"></div>
   <div class="contact-copy">
