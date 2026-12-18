@@ -33,9 +33,10 @@ a{color:inherit;text-decoration:none;}
 ::selection{background:#F4F5F7;color:#0E0F12;}
 
 /* ---------- intro ---------- */
-.intro{position:fixed;inset:0;z-index:200;background:#0E0F12;display:flex;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.76,0,.24,1);will-change:transform;}
+.intro{display:none;position:fixed;inset:0;z-index:200;background:#0E0F12;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.76,0,.24,1);will-change:transform;}
 .intro.done{transform:translateY(-101%);}
 .intro.gone{display:none;}
+html.js .intro{display:flex;}
 .intro-in{display:flex;flex-direction:column;align-items:center;}
 .intro-mark{width:112px;height:97px;overflow:visible;}
 .intro-mark path{stroke-dasharray:230;stroke-dashoffset:230;animation:draw .6s cubic-bezier(.65,0,.35,1) forwards;}
