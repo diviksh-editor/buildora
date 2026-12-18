@@ -552,8 +552,16 @@ h1,h2{letter-spacing:-.042em;}
   .contact{box-shadow:none;}
 }
 
-/* outline words must stay visible on white sections */
-.statement .out,.services .out,.work .out,.builtfor .out,.contact .out,.faq .out{-webkit-text-stroke:1.35px rgba(11,12,14,.5);}
+
+/* no second colour in any heading: one solid colour, emphasis by weight/size */
+.out{-webkit-text-stroke:0!important;color:inherit!important;}
+.kinetic .row span.o{-webkit-text-stroke:0!important;color:#0B0C0E;font-weight:400;}
+.proc-sticky .big{color:#0B0C0E;-webkit-text-stroke:0;opacity:1;}
+.card .no{color:#EFEDE8;-webkit-text-stroke:0;}
+.card:hover .no{color:#E4E1D9;-webkit-text-stroke:0;}
+/* lift the small grey labels on white so nothing reads pale */
+.stats .stat span,.services .card .kicker,.services .card .inc,.work .tile .tag em,.builtfor .bf .k,.statement .three b{color:#5A5F66;}
+.contact .rows dt,.pane-light .tagrow{color:#5A5F66;}
 /* ============ v4 content sections: statement, comparison, who-it-is-for, questions ============ */
 
 /* statement band: white, giant type */
