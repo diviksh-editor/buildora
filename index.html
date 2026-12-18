@@ -557,13 +557,13 @@ html.js body.ready .hero .art .chip.c2{animation:chipIn 1s 1.2s cubic-bezier(.2,
 /* ============ intro: arrival, hold, white circle opens the page ============ */
 .intro{background:#0E0F12;}
 .intro .curtain{display:none;}
-.intro-fill{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#fff;transform:scale(0);z-index:1;transition:transform 1s cubic-bezier(.7,0,.2,1);}
+.intro-fill{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#fff;transform:scale(0);z-index:1;transition:transform 1.7s cubic-bezier(.65,0,.2,1);}
 .intro.split .intro-fill{transform:scale(70);}
-.intro-in{z-index:2;transition:opacity .35s ease .15s;}
+.intro-in{z-index:2;transition:opacity .8s ease .3s;}
 .intro.split .intro-in{opacity:0;}
 .intro-word span,.intro-sub,.intro-count{transition:color .5s ease;}
 .intro.split .intro-word,.intro.split .intro-sub,.intro.split .intro-count{color:#0B0C0E;}
-.intro{transition:transform .85s cubic-bezier(.76,0,.24,1);}
+.intro{transition:transform 1.25s cubic-bezier(.76,0,.24,1);}
 .intro.lift{transform:translateY(-101%);}
 .intro-mark path{transition:stroke .4s ease;}
 .intro.split .intro-mark path{stroke:#0B0C0E;}
@@ -704,6 +704,20 @@ html,body{overflow-x:hidden;max-width:100%;}
   .contact .rows dt{display:block!important;margin-bottom:5px!important;}
   .contact .rows dd{display:block!important;font-size:12.5px!important;text-align:left!important;overflow-wrap:anywhere!important;}
 }
+
+/* ---------- slower motion, and white that grows out of the black ---------- */
+html.js .reveal{transition:opacity 1.15s cubic-bezier(.2,.8,.2,1),transform 1.25s cubic-bezier(.2,.8,.2,1)!important;}
+html.js .reveal.maskup{transition:opacity 1.05s cubic-bezier(.2,.8,.2,1),transform 1.35s cubic-bezier(.2,.8,.2,1)!important;}
+html.js .reveal.in{transition-delay:.06s;}
+
+.statement,.bfgrid,.contact{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.22,.61,.36,1),opacity 1.1s ease,box-shadow 1s ease;box-shadow:0 0 150px 40px rgba(255,255,255,.055),0 40px 90px rgba(0,0,0,.5);}
+html.js .statement.in,html.js .bfgrid.in,html.js .contact.in{clip-path:inset(0 0 0 0);}
+html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:none;}
+
+/* soft feather where a white panel meets the black page */
+.statement::before,.bfgrid::before,.contact::before{content:"";position:absolute;left:-8%;right:-8%;top:-56px;height:56px;background:linear-gradient(to bottom,rgba(14,15,18,0),rgba(255,255,255,.09));pointer-events:none;}
+.statement{position:relative;}
+.bfgrid,.contact{position:relative;}
 </style>
 </head>
 <body>
@@ -803,7 +817,7 @@ html,body{overflow-x:hidden;max-width:100%;}
   <div class="stat reveal"><b data-count="4">0</b><span>Steps, start to live</span></div>
   <div class="stat reveal"><b data-count="0">0</b><span>Templates used</span></div>
 </section>
-<section class="statement" data-scene="03" aria-label="What a local business needs">
+<section class="statement reveal" data-scene="03" aria-label="What a local business needs">
   <div class="statement-in reveal">
     <p class="statement-big">A local business does not need a <span class="out">bigger</span> website. It needs one that answers the three questions people actually ask.</p>
     <div class="three">
@@ -938,7 +952,7 @@ html,body{overflow-x:hidden;max-width:100%;}
     </div>
     <p class="reveal">No template with your logo dropped in. Each one starts from what the business actually has to show people.</p>
   </div>
-  <div class="bfgrid">
+  <div class="bfgrid reveal">
     <article class="bf reveal"><span class="k">01</span><h3>Cafés</h3><p>Menu with prices, photos of the room, timings, and a table or order button.</p></article>
     <article class="bf reveal"><span class="k">02</span><h3>Salons</h3><p>Service list with prices, a booking button, and the work you are proud of.</p></article>
     <article class="bf reveal"><span class="k">03</span><h3>Clinics</h3><p>Timings, appointment requests, the doctor's details, and directions that open in maps.</p></article>
@@ -1035,7 +1049,7 @@ html,body{overflow-x:hidden;max-width:100%;}
   <div class="cap"><span>Built in Ujjain, for local businesses</span><span>Design · Code · Hosting · Updates</span></div>
 </section>
 
-<section class="contact" id="contact" data-scene="12">
+<section class="contact reveal" id="contact" data-scene="12">
   <svg class="arch" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 200V110a80 80 0 0 1 160 0v90" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><path d="M58 200v-90a42 42 0 0 1 84 0v90" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/></svg>
   <div class="dotg"></div>
   <div class="contact-copy">
@@ -1067,10 +1081,10 @@ html,body{overflow-x:hidden;max-width:100%;}
   if(!intro){ startHero(); }
   else {
     body.classList.add('lock');
-    var splitAt = reduce ? 900 : 2300;
-    var liftAt  = reduce ? 1000 : 3350;
-    var readyAt = reduce ? 1100 : 3400;
-    var goneAt  = reduce ? 1800 : 4300;
+    var splitAt = reduce ? 900 : 3000;
+    var liftAt  = reduce ? 1000 : 4700;
+    var readyAt = reduce ? 1100 : 4750;
+    var goneAt  = reduce ? 1800 : 5900;
     setTimeout(function(){ intro.classList.add('split'); }, splitAt);
     setTimeout(function(){ intro.classList.add('lift'); }, liftAt);
     setTimeout(function(){ startHero(); body.classList.remove('lock'); }, readyAt);
