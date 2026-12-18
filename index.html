@@ -718,6 +718,9 @@ html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:
 .statement::before,.bfgrid::before,.contact::before{content:"";position:absolute;left:-8%;right:-8%;top:-56px;height:56px;background:linear-gradient(to bottom,rgba(14,15,18,0),rgba(255,255,255,.09));pointer-events:none;}
 .statement{position:relative;}
 .bfgrid,.contact{position:relative;}
+
+.bfgrid .bf.wide{grid-column:1/-1;border-right:none;}
+@media(min-width:621px){.bfgrid .bf.wide p{max-width:56ch;}}
 </style>
 </head>
 <body>
@@ -956,9 +959,10 @@ html:not(.js) .statement,html:not(.js) .bfgrid,html:not(.js) .contact{clip-path:
     <article class="bf reveal"><span class="k">01</span><h3>Cafés</h3><p>Menu with prices, photos of the room, timings, and a table or order button.</p></article>
     <article class="bf reveal"><span class="k">02</span><h3>Salons</h3><p>Service list with prices, a booking button, and the work you are proud of.</p></article>
     <article class="bf reveal"><span class="k">03</span><h3>Clinics</h3><p>Timings, appointment requests, the doctor's details, and directions that open in maps.</p></article>
-    <article class="bf reveal"><span class="k">04</span><h3>Coaching centres</h3><p>Batches, subjects, results, and an admission enquiry that lands in your WhatsApp.</p></article>
-    <article class="bf reveal"><span class="k">05</span><h3>Shops</h3><p>A catalogue with prices, what is in stock, and orders that come straight to you.</p></article>
-    <article class="bf reveal"><span class="k">06</span><h3>Service businesses</h3><p>What you do, the area you cover, and an enquiry form that does not lose the lead.</p></article>
+    <article class="bf reveal"><span class="k">04</span><h3>Restaurants</h3><p>Menu with prices, photos of the food, timings, and a call or WhatsApp button.</p></article>
+    <article class="bf reveal"><span class="k">05</span><h3>Gyms</h3><p>Plans and prices, the equipment and the floor, timings, and a join button.</p></article>
+    <article class="bf reveal"><span class="k">06</span><h3>Shops</h3><p>A catalogue with prices, what is in stock, and orders that come straight to you.</p></article>
+    <article class="bf reveal wide"><span class="k">07</span><h3>Service businesses</h3><p>What you do, the area you cover, and an enquiry form that does not lose the lead.</p></article>
   </div>
 </section>
 
